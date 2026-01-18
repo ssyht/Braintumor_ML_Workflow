@@ -1,0 +1,47 @@
+# Configuration for Brain Tumor Segmentation Project
+
+# Data paths
+DATA_DIR: "data/raw"
+PROCESSED_DIR: "data/processed"
+OUTPUT_DIR: "outputs"
+MODEL_DIR: "models"
+
+# Data processing
+IMAGE_SIZE: [240, 240]  # Height, Width for 2D slices
+SLICE_RANGE: [60, 120]  # Which axial slices to extract (middle of brain)
+MODALITIES: ["t1", "t1ce", "t2", "flair"]  # MRI sequences to use
+USE_MODALITY: "flair"  # Primary modality for initial model (FLAIR shows tumors well)
+
+# Data augmentation
+AUGMENTATION:
+  rotation_range: 15  # degrees
+  width_shift_range: 0.1
+  height_shift_range: 0.1
+  horizontal_flip: true
+  vertical_flip: false
+  zoom_range: 0.1
+
+# Training
+BATCH_SIZE: 8
+LEARNING_RATE: 0.001
+NUM_EPOCHS: 50
+VALIDATION_SPLIT: 0.2
+RANDOM_SEED: 42
+
+# Model
+MODEL_NAME: "unet_2d"
+IN_CHANNELS: 1  # Single modality initially
+OUT_CHANNELS: 4  # Background + 3 tumor regions (whole, core, enhancing)
+
+# Tumor labels in BraTS
+LABELS:
+  background: 0
+  necrotic: 1      # Necrotic and non-enhancing tumor core (NCR/NET)
+  edema: 2         # Peritumoral edema
+  enhancing: 4     # GD-enhancing tumor (ET)
+  
+# Combined regions
+REGIONS:
+  whole_tumor: [1, 2, 4]     # All tumor regions
+  tumor_core: [1, 4]          # Necrotic + enhancing
+  enhancing_tumor: [4]        # Only enhancing
